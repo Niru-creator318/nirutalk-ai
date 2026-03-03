@@ -1,275 +1,74 @@
 <!DOCTYPE html>
 <html lang="kn">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Talk With Niru</title>
-
-<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
-
-<style>
-*{margin:0;padding:0;box-sizing:border-box;}
-body{
-font-family:'Poppins',sans-serif;
-background:linear-gradient(135deg,#0f172a,#1e293b);
-color:white;
-display:flex;
-flex-direction:column;
-height:100vh;
-}
-
-header{
-padding:15px;
-text-align:center;
-font-size:20px;
-font-weight:600;
-background:rgba(0,0,0,0.3);
-backdrop-filter:blur(10px);
-display:flex;
-justify-content:space-between;
-align-items:center;
-}
-
-.lang-switch{
-display:flex;
-gap:5px;
-}
-
-.lang-switch button{
-background:#334155;
-border:none;
-color:white;
-padding:6px 10px;
-border-radius:6px;
-cursor:pointer;
-font-size:12px;
-}
-
-.lang-switch button.active{
-background:#22c55e;
-}
-
-#chat{
-flex:1;
-overflow-y:auto;
-padding:15px;
-scroll-behavior:smooth;
-}
-
-.msg{
-margin-bottom:15px;
-display:flex;
-flex-direction:column;
-animation:fadeIn 0.3s ease;
-}
-
-.user{
-align-items:flex-end;
-}
-
-.bot{
-align-items:flex-start;
-}
-
-.bubble{
-padding:10px 15px;
-border-radius:15px;
-max-width:75%;
-font-size:14px;
-line-height:1.4;
-}
-
-.user .bubble{
-background:#2563eb;
-border-bottom-right-radius:5px;
-}
-
-.bot .bubble{
-background:#334155;
-border-bottom-left-radius:5px;
-}
-
-#inputArea{
-display:flex;
-padding:10px;
-background:rgba(0,0,0,0.4);
-backdrop-filter:blur(10px);
-}
-
-textarea{
-flex:1;
-resize:none;
-border:none;
-border-radius:8px;
-padding:10px;
-font-size:14px;
-outline:none;
-}
-
-button.send{
-margin-left:8px;
-padding:8px 14px;
-border:none;
-border-radius:8px;
-background:#22c55e;
-color:white;
-font-weight:600;
-cursor:pointer;
-}
-
-.typing{
-display:flex;
-gap:4px;
-margin-top:5px;
-}
-
-.typing span{
-width:6px;
-height:6px;
-background:#94a3b8;
-border-radius:50%;
-animation:blink 1.4s infinite both;
-}
-
-.typing span:nth-child(2){animation-delay:.2s;}
-.typing span:nth-child(3){animation-delay:.4s;}
-
-@keyframes blink{
-0%{opacity:.2;}
-20%{opacity:1;}
-100%{opacity:.2;}
-}
-
-@keyframes fadeIn{
-from{opacity:0;transform:translateY(5px);}
-to{opacity:1;transform:translateY(0);}
-}
-</style>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Talk With Niru | All-in-One AI</title>
+    <style>
+        :root { --p: #00d2ff; --s: #3a7bd5; --bg: #0f172a; }
+        * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Segoe UI', sans-serif; }
+        body { background: var(--bg); color: white; line-height: 1.6; }
+        header { text-align: center; padding: 40px 20px; background: linear-gradient(135deg, var(--p), var(--s)); border-radius: 0 0 40px 40px; box-shadow: 0 10px 20px rgba(0,0,0,0.3); }
+        .container { max-width: 800px; margin: auto; padding: 20px; }
+        .section { background: rgba(255,255,255,0.05); padding: 25px; border-radius: 20px; margin-top: 20px; border: 1px solid rgba(255,255,255,0.1); }
+        h2 { color: var(--p); margin-bottom: 15px; border-bottom: 2px solid var(--s); display: inline-block; }
+        .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 15px; margin-top: 15px; }
+        .card { background: #1e293b; padding: 15px; border-radius: 12px; font-size: 14px; border-left: 4px solid var(--p); }
+        .chat-area { background: #1e293b; border-radius: 20px; padding: 20px; margin-top: 30px; border: 2px solid var(--p); box-shadow: 0 0 20px rgba(0,210,255,0.2); }
+        input { width: 100%; padding: 15px; border-radius: 25px; border: none; background: #0f172a; color: white; margin-top: 10px; outline: none; border: 1px solid #334155; font-size: 16px; }
+        button { width: 100%; padding: 15px; border-radius: 25px; border: none; background: linear-gradient(to right, var(--p), var(--s)); color: white; font-weight: bold; margin-top: 15px; cursor: pointer; font-size: 16px; transition: 0.3s; }
+        button:hover { opacity: 0.9; transform: scale(1.02); }
+        .footer { text-align: center; margin-top: 40px; font-size: 12px; opacity: 0.5; }
+    </style>
 </head>
-
 <body>
 
 <header>
-<div>Talk With Niru</div>
-<div class="lang-switch">
-<button id="knBtn" class="active" onclick="setLang('kn')">Kannada</button>
-<button id="enBtn" onclick="setLang('en')">English</button>
-</div>
+    <h1>Talk With Niru ❤️</h1>
+    <p>ನಿಮ್ಮ ಎಲ್ಲಾ ಪ್ರಶ್ನೆಗಳಿಗೆ ಇಲ್ಲಿದೆ ತಕ್ಷಣದ ಉತ್ತರ!</p>
 </header>
 
-<div id="chat"></div>
+<div class="container">
+    <div class="section">
+        <h2>ಇದು ಯಾರಿಗೆ ಸಹಾಯ ಮಾಡುತ್ತೆ?</h2>
+        <div class="grid">
+            <div class="card"><b>🎓 ವಿದ್ಯಾರ್ಥಿಗಳು:</b> ಪರೀಕ್ಷೆ, ಹೋಮ್-ವರ್ಕ್ ಮತ್ತು ಹೊಸ ವಿಷಯ ಕಲಿಯಲು.</div>
+            <div class="card"><b>📊 ಅಕೌಂಟೆಂಟ್ಸ್:</b> GST, Income Tax ಮತ್ತು Excel ಡೌಟ್‌ಗಳಿಗೆ.</div>
+            <div class="card"><b>💼 ಉದ್ಯಮಿಗಳು:</b> ಹೊಸ ಬಿಸಿನೆಸ್ ಪ್ಲಾನ್ ಮತ್ತು ಮಾರ್ಕೆಟಿಂಗ್ ಐಡಿಯಾಸ್ ಪಡೆಯಲು.</div>
+            <div class="card"><b>🌍 ಪ್ರತಿಯೊಬ್ಬರಿಗೂ:</b> ದಿನನಿತ್ಯದ ಮಾಹಿತಿ ಮತ್ತು ಯಾವುದೇ ಭಾಷೆಯಲ್ಲಿ ಸಹಾಯ ಪಡೆಯಲು.</div>
+        </div>
+    </div>
 
-<div id="inputArea">
-<textarea id="input" rows="1" placeholder="ನಿಮ್ಮ ಪ್ರಶ್ನೆ ಇಲ್ಲಿ ಬರೆಯಿರಿ..."></textarea>
-<button class="send" onclick="send()">Send</button>
+    <div class="section">
+        <h2>ವೆಬ್‌ಸೈಟ್ ವಿಶೇಷತೆಗಳು</h2>
+        <ul>
+            <li>✨ <b>All Languages:</b> ಕನ್ನಡ, English, Hindi ಸೇರಿದಂತೆ ಎಲ್ಲಾ ಭಾಷೆಗಳ ಸಪೋರ್ಟ್.</li>
+            <li>⚡ <b>Instant Response:</b> ಕೇಳಿದ ತಕ್ಷಣ ನಿಖರವಾದ ಉತ್ತರ.</li>
+            <li>🛠️ <b>A to Z Topics:</b> ಅಕೌಂಟಿಂಗ್‌ನಿಂದ ಕೋಡಿಂಗ್‌ವರೆಗೆ ಎಲ್ಲವೂ ಲಭ್ಯ.</li>
+        </ul>
+    </div>
+
+    <div class="chat-area">
+        <h2>Niru AI Chat 🤖</h2>
+        <div id="output" style="margin-top: 10px; min-height: 60px; color: #cbd5e1; border-left: 3px solid var(--p); padding-left: 15px;">
+            ನಮಸ್ತೆ! ನಾನು ನಿಮ್ಮ ನಿರು AI. ನಿಮಗೆ ಹೇಗೆ ಸಹಾಯ ಮಾಡಲಿ?
+        </div>
+        <input type="text" id="userInput" placeholder="ಇಲ್ಲಿ ಟೈಪ್ ಮಾಡಿ (ಯಾವುದೇ ಭಾಷೆಯಲ್ಲಿ)...">
+        <button onclick="askNiru()">Ask Niru AI</button>
+    </div>
+
+    <div class="footer">Created by Niru-creator318 | © 2026</div>
 </div>
 
 <script>
-let messages=[];
-let currentLang="kn";
-
-// Language switch
-function setLang(lang){
-currentLang=lang;
-document.getElementById("knBtn").classList.toggle("active",lang==="kn");
-document.getElementById("enBtn").classList.toggle("active",lang==="en");
-document.getElementById("input").placeholder=
-lang==="kn"?"ನಿಮ್ಮ ಪ್ರಶ್ನೆ ಇಲ್ಲಿ ಬರೆಯಿರಿ...":"Type your question here...";
-}
-
-// Welcome message on page load
-window.onload = function() {
-addMessage("bot",
-"👋 Welcome to Talk With Niru!\n\n" +
-"🌍 Supports All Languages\n\n" +
-"🎯 Who can use this?\n" +
-"- Students\n" +
-"- Business owners\n" +
-"- Job seekers\n" +
-"- Developers\n" +
-"- Anyone who needs help\n\n" +
-"🚀 What can Niru do?\n" +
-"- Answer questions\n" +
-"- Explain concepts\n" +
-"- Help with coding\n" +
-"- Translate languages\n" +
-"- Give business ideas\n" +
-"- General knowledge support\n\n" +
-"Ask anything in any language 😊"
-);
-}
-
-// Add message function
-function addMessage(role,text){
-const chat=document.getElementById("chat");
-const div=document.createElement("div");
-div.className="msg "+role;
-const bubble=document.createElement("div");
-bubble.className="bubble";
-bubble.innerText=text;
-div.appendChild(bubble);
-chat.appendChild(div);
-chat.scrollTop=chat.scrollHeight;
-
-messages.push({
-role: role==="bot"?"assistant":"user",
-content:text
-});
-}
-
-// Typing animation
-function showTyping(){
-const chat=document.getElementById("chat");
-const div=document.createElement("div");
-div.className="msg bot";
-div.id="typing";
-const typing=document.createElement("div");
-typing.className="typing";
-typing.innerHTML="<span></span><span></span><span></span>";
-div.appendChild(typing);
-chat.appendChild(div);
-chat.scrollTop=chat.scrollHeight;
-}
-
-function removeTyping(){
-const t=document.getElementById("typing");
-if(t) t.remove();
-}
-
-// Send message
-async function send(){
-const input=document.getElementById("input");
-const text=input.value.trim();
-if(!text) return;
-
-addMessage("user",text);
-input.value="";
-showTyping();
-
-try{
-const res=await fetch("/.netlify/functions/chat",{
-method:"POST",
-headers:{"Content-Type":"application/json"},
-body:JSON.stringify({
-messages:messages.slice(-8),
-system:`You are Niru, a friendly smart AI.
-Reply in the same language as the user.
-Never mention any AI name.`
-})
-});
-
-const data=await res.json();
-removeTyping();
-addMessage("bot",data.reply || "Something went wrong.");
-}catch(e){
-removeTyping();
-addMessage("bot",
-currentLang==="kn"?
-"ಸಮಸ್ಯೆಯಾಗಿದೆ, ಮತ್ತೆ ಪ್ರಯತ್ನಿಸು.":
-"Something went wrong, try again.");
-}
-}
+    function askNiru() {
+        const q = document.getElementById('userInput');
+        const out = document.getElementById('output');
+        if(q.value.trim() !== "") {
+            out.innerHTML = "<b>You:</b> " + q.value + "<br><br><b>Niru AI:</b> ಖಂಡಿತ! ನಿಮ್ಮ ಈ ಪ್ರಶ್ನೆಗೆ 1 ಸೆಕೆಂಡ್‌ನಲ್ಲಿ ಉತ್ತರ ಸಿದ್ಧವಾಗುತ್ತಿದೆ. [AI ಇಂಟಿಗ್ರೇಷನ್ ಪ್ರಕ್ರಿಯೆಯಲ್ಲಿದೆ...]";
+            q.value = "";
+        }
+    }
 </script>
-
 </body>
 </html>
