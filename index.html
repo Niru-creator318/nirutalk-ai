@@ -1,0 +1,275 @@
+<!DOCTYPE html>
+<html lang="kn">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Talk With Niru</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+
+<style>
+*{margin:0;padding:0;box-sizing:border-box;}
+body{
+font-family:'Poppins',sans-serif;
+background:linear-gradient(135deg,#0f172a,#1e293b);
+color:white;
+display:flex;
+flex-direction:column;
+height:100vh;
+}
+
+header{
+padding:15px;
+text-align:center;
+font-size:20px;
+font-weight:600;
+background:rgba(0,0,0,0.3);
+backdrop-filter:blur(10px);
+display:flex;
+justify-content:space-between;
+align-items:center;
+}
+
+.lang-switch{
+display:flex;
+gap:5px;
+}
+
+.lang-switch button{
+background:#334155;
+border:none;
+color:white;
+padding:6px 10px;
+border-radius:6px;
+cursor:pointer;
+font-size:12px;
+}
+
+.lang-switch button.active{
+background:#22c55e;
+}
+
+#chat{
+flex:1;
+overflow-y:auto;
+padding:15px;
+scroll-behavior:smooth;
+}
+
+.msg{
+margin-bottom:15px;
+display:flex;
+flex-direction:column;
+animation:fadeIn 0.3s ease;
+}
+
+.user{
+align-items:flex-end;
+}
+
+.bot{
+align-items:flex-start;
+}
+
+.bubble{
+padding:10px 15px;
+border-radius:15px;
+max-width:75%;
+font-size:14px;
+line-height:1.4;
+}
+
+.user .bubble{
+background:#2563eb;
+border-bottom-right-radius:5px;
+}
+
+.bot .bubble{
+background:#334155;
+border-bottom-left-radius:5px;
+}
+
+#inputArea{
+display:flex;
+padding:10px;
+background:rgba(0,0,0,0.4);
+backdrop-filter:blur(10px);
+}
+
+textarea{
+flex:1;
+resize:none;
+border:none;
+border-radius:8px;
+padding:10px;
+font-size:14px;
+outline:none;
+}
+
+button.send{
+margin-left:8px;
+padding:8px 14px;
+border:none;
+border-radius:8px;
+background:#22c55e;
+color:white;
+font-weight:600;
+cursor:pointer;
+}
+
+.typing{
+display:flex;
+gap:4px;
+margin-top:5px;
+}
+
+.typing span{
+width:6px;
+height:6px;
+background:#94a3b8;
+border-radius:50%;
+animation:blink 1.4s infinite both;
+}
+
+.typing span:nth-child(2){animation-delay:.2s;}
+.typing span:nth-child(3){animation-delay:.4s;}
+
+@keyframes blink{
+0%{opacity:.2;}
+20%{opacity:1;}
+100%{opacity:.2;}
+}
+
+@keyframes fadeIn{
+from{opacity:0;transform:translateY(5px);}
+to{opacity:1;transform:translateY(0);}
+}
+</style>
+</head>
+
+<body>
+
+<header>
+<div>Talk With Niru</div>
+<div class="lang-switch">
+<button id="knBtn" class="active" onclick="setLang('kn')">Kannada</button>
+<button id="enBtn" onclick="setLang('en')">English</button>
+</div>
+</header>
+
+<div id="chat"></div>
+
+<div id="inputArea">
+<textarea id="input" rows="1" placeholder="ನಿಮ್ಮ ಪ್ರಶ್ನೆ ಇಲ್ಲಿ ಬರೆಯಿರಿ..."></textarea>
+<button class="send" onclick="send()">Send</button>
+</div>
+
+<script>
+let messages=[];
+let currentLang="kn";
+
+// Language switch
+function setLang(lang){
+currentLang=lang;
+document.getElementById("knBtn").classList.toggle("active",lang==="kn");
+document.getElementById("enBtn").classList.toggle("active",lang==="en");
+document.getElementById("input").placeholder=
+lang==="kn"?"ನಿಮ್ಮ ಪ್ರಶ್ನೆ ಇಲ್ಲಿ ಬರೆಯಿರಿ...":"Type your question here...";
+}
+
+// Welcome message on page load
+window.onload = function() {
+addMessage("bot",
+"👋 Welcome to Talk With Niru!\n\n" +
+"🌍 Supports All Languages\n\n" +
+"🎯 Who can use this?\n" +
+"- Students\n" +
+"- Business owners\n" +
+"- Job seekers\n" +
+"- Developers\n" +
+"- Anyone who needs help\n\n" +
+"🚀 What can Niru do?\n" +
+"- Answer questions\n" +
+"- Explain concepts\n" +
+"- Help with coding\n" +
+"- Translate languages\n" +
+"- Give business ideas\n" +
+"- General knowledge support\n\n" +
+"Ask anything in any language 😊"
+);
+}
+
+// Add message function
+function addMessage(role,text){
+const chat=document.getElementById("chat");
+const div=document.createElement("div");
+div.className="msg "+role;
+const bubble=document.createElement("div");
+bubble.className="bubble";
+bubble.innerText=text;
+div.appendChild(bubble);
+chat.appendChild(div);
+chat.scrollTop=chat.scrollHeight;
+
+messages.push({
+role: role==="bot"?"assistant":"user",
+content:text
+});
+}
+
+// Typing animation
+function showTyping(){
+const chat=document.getElementById("chat");
+const div=document.createElement("div");
+div.className="msg bot";
+div.id="typing";
+const typing=document.createElement("div");
+typing.className="typing";
+typing.innerHTML="<span></span><span></span><span></span>";
+div.appendChild(typing);
+chat.appendChild(div);
+chat.scrollTop=chat.scrollHeight;
+}
+
+function removeTyping(){
+const t=document.getElementById("typing");
+if(t) t.remove();
+}
+
+// Send message
+async function send(){
+const input=document.getElementById("input");
+const text=input.value.trim();
+if(!text) return;
+
+addMessage("user",text);
+input.value="";
+showTyping();
+
+try{
+const res=await fetch("/.netlify/functions/chat",{
+method:"POST",
+headers:{"Content-Type":"application/json"},
+body:JSON.stringify({
+messages:messages.slice(-8),
+system:`You are Niru, a friendly smart AI.
+Reply in the same language as the user.
+Never mention any AI name.`
+})
+});
+
+const data=await res.json();
+removeTyping();
+addMessage("bot",data.reply || "Something went wrong.");
+}catch(e){
+removeTyping();
+addMessage("bot",
+currentLang==="kn"?
+"ಸಮಸ್ಯೆಯಾಗಿದೆ, ಮತ್ತೆ ಪ್ರಯತ್ನಿಸು.":
+"Something went wrong, try again.");
+}
+}
+</script>
+
+</body>
+</html>
